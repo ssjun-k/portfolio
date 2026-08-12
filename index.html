@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>서성준 -- AI Convergence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0C0C0C; }
+  body { font-family: 'Kanit', sans-serif; overflow-x: clip; }
+
+  .hero-heading {
+    background: linear-gradient(180deg, #646973 0%, #BBCCD7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ---------- fade-in reveal ---------- */
+  [data-fade] {
+    opacity: 0;
+    transform: translate(var(--x, 0px), var(--y, 30px));
+    transition: opacity var(--dur, 0.7s) cubic-bezier(.25,.1,.25,1) var(--delay, 0s),
+                transform var(--dur, 0.7s) cubic-bezier(.25,.1,.25,1) var(--delay, 0s);
+  }
+  [data-fade].visible { opacity: 1; transform: translate(0,0); }
+
+  /* ---------- HERO ---------- */
+  .hero { height: 100vh; display: flex; flex-direction: column; position: relative; overflow-x: clip; }
+  .navbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 24px 0; }
+  @media (min-width: 768px) { .navbar { padding: 32px 40px 0; } }
+  .navbar a {
+    color: #D7E2EA; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em;
+    text-decoration: none; font-size: 0.9rem; transition: opacity 200ms;
+  }
+  .navbar a:hover { opacity: 0.7; }
+  @media (min-width: 768px) { .navbar a { font-size: 1.15rem; } }
+  @media (min-width: 1024px) { .navbar a { font-size: 1.4rem; } }
+
+  .hero-heading-wrap { overflow: hidden; width: 100%; }
+  .hero h1 {
+    font-weight: 900; text-transform: uppercase; letter-spacing: -0.02em; line-height: 0.9;
+    white-space: nowrap; width: 100%; margin: 24px 0 0 0; text-align: left; padding-left: 24px;
+    font-size: 15vw;
+  }
+  @media (min-width: 640px) { .hero h1 { font-size: 15vw; margin-top: 16px; } }
+  @media (min-width: 768px) { .hero h1 { font-size: 16vw; margin-top: -20px; padding-left: 40px; } }
+  @media (min-width: 1024px) { .hero h1 { font-size: 15.5vw; } }
+
+  .hero-portrait {
+    position: absolute; left: 50%; transform: translate(-50%, -50%); top: 50%;
+    z-index: 10; width: 280px; will-change: transform;
+  }
+  .hero-portrait img { width: 100%; height: auto; display: block; }
+  @media (min-width: 640px) { .hero-portrait { width: 360px; top: auto; bottom: 0; transform: translate(-50%, 0); } }
+  @media (min-width: 768px) { .hero-portrait { width: 440px; } }
+  @media (min-width: 1024px) { .hero-portrait { width: 520px; } }
+
+  .hero-bottom {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding: 0 24px 28px; margin-top: auto; position: relative; z-index: 20; gap: 16px;
+  }
+  @media (min-width: 768px) { .hero-bottom { padding: 0 40px 40px; } }
+  .hero-bottom p {
+    color: #D7E2EA; font-weight: 300; text-transform: uppercase; letter-spacing: 0.03em;
+    line-height: 1.3; font-size: clamp(0.75rem, 1.4vw, 1.5rem); max-width: 160px; margin: 0;
+  }
+  @media (min-width: 640px) { .hero-bottom p { max-width: 220px; } }
+  @media (min-width: 768px) { .hero-bottom p { max-width: 260px; } }
+
+  /* ---------- BUTTONS ---------- */
+  .btn-contact {
+    border-radius: 999px; color: #fff; font-weight: 500; text-transform: uppercase;
+    letter-spacing: 0.15em; padding: 12px 32px; font-size: 0.75rem; border: none; cursor: pointer;
+    background: linear-gradient(123deg, #18011F 7%, #B600A8 37%, #7621B0 72%, #BE4C00 100%);
+    box-shadow: 0px 4px 4px rgba(181,1,167,0.25), 4px 4px 12px #7721B1 inset;
+    outline: 2px solid #fff; outline-offset: -3px;
+    transition: transform 200ms; white-space: nowrap;
+  }
+  .btn-contact:hover { transform: scale(1.05); }
+  @media (min-width: 640px) { .btn-contact { padding: 14px 40px; font-size: 0.85rem; } }
+  @media (min-width: 768px) { .btn-contact { padding: 16px 48px; font-size: 1rem; } }
+
+  .btn-live {
+    border-radius: 999px; border: 2px solid #D7E2EA; color: #D7E2EA; background: transparent;
+    font-weight: 500; text-transform: uppercase; letter-spacing: 0.15em; padding: 12px 32px;
+    font-size: 0.85rem; cursor: pointer; transition: background 200ms; white-space: nowrap;
+  }
+  .btn-live:hover { background: rgba(215,226,234,0.1); }
+  @media (min-width: 640px) { .btn-live { padding: 14px 40px; font-size: 1rem; } }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-section { padding: 96px 0 40px; display: flex; flex-direction: column; gap: 12px; background: #0C0C0C; overflow: hidden; }
+  @media (min-width: 640px) { .marquee-section { padding-top: 128px; } }
+  @media (min-width: 768px) { .marquee-section { padding-top: 160px; } }
+  .marquee-row { overflow: hidden; }
+  .marquee-track { display: flex; gap: 12px; will-change: transform; }
+  .marquee-track img { width: 420px; height: 270px; object-fit: cover; border-radius: 16px; flex-shrink: 0; }
+
+  /* ---------- ABOUT ---------- */
+  .about { position: relative; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; padding: 80px 20px; text-align: center; }
+  @media (min-width: 640px) { .about { padding: 80px 32px; } }
+  @media (min-width: 768px) { .about { padding: 80px 40px; } }
+  .about-deco { position: absolute; }
+  .about-deco img { width: 100%; height: auto; display: block; }
+  .deco-tl { top: 4%; left: 1%; width: 120px; }
+  .deco-bl { bottom: 8%; left: 3%; width: 100px; }
+  .deco-tr { top: 4%; right: 1%; width: 120px; }
+  .deco-br { bottom: 8%; right: 3%; width: 130px; }
+  @media (min-width: 640px) {
+    .deco-tl { left: 2%; width: 160px; } .deco-bl { left: 6%; width: 140px; }
+    .deco-tr { right: 2%; width: 160px; } .deco-br { right: 6%; width: 170px; }
+  }
+  @media (min-width: 768px) {
+    .deco-tl { left: 4%; width: 210px; } .deco-bl { left: 10%; width: 180px; }
+    .deco-tr { right: 4%; width: 210px; } .deco-br { right: 10%; width: 220px; }
+  }
+  .about h2 { font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.02em;
+    font-size: clamp(3rem, 12vw, 160px); margin: 0; }
+  .about-text-wrap { display: flex; flex-direction: column; align-items: center; gap: 40px; margin-top: 40px; }
+  @media (min-width: 640px) { .about-text-wrap { gap: 56px; margin-top: 56px; } }
+  @media (min-width: 768px) { .about-text-wrap { gap: 64px; margin-top: 64px; } }
+  .about-text { color: #D7E2EA; font-weight: 500; line-height: 1.7; max-width: 560px;
+    font-size: clamp(1rem, 2vw, 1.35rem); margin: 0; }
+  .about-text span { opacity: 0.2; transition: opacity 60ms linear; }
+  .about-btn-wrap { margin-top: 64px; }
+  @media (min-width: 640px) { .about-btn-wrap { margin-top: 80px; } }
+  @media (min-width: 768px) { .about-btn-wrap { margin-top: 96px; } }
+
+  /* ---------- SERVICES ---------- */
+  .services { background: #fff; border-radius: 40px 40px 0 0; padding: 80px 20px; }
+  @media (min-width: 640px) { .services { border-radius: 50px 50px 0 0; padding: 96px 32px; } }
+  @media (min-width: 768px) { .services { border-radius: 60px 60px 0 0; padding: 128px 40px; } }
+  .services h2 { color: #0C0C0C; font-weight: 900; text-transform: uppercase; text-align: center;
+    font-size: clamp(3rem, 12vw, 160px); margin: 0 0 64px; }
+  @media (min-width: 640px) { .services h2 { margin-bottom: 80px; } }
+  @media (min-width: 768px) { .services h2 { margin-bottom: 112px; } }
+  .service-list { max-width: 64rem; margin: 0 auto; }
+  .service-item { display: flex; align-items: flex-start; gap: 24px; padding: 32px 0;
+    border-bottom: 1px solid rgba(12,12,12,0.15); }
+  .service-item:first-child { border-top: 1px solid rgba(12,12,12,0.15); }
+  @media (min-width: 640px) { .service-item { gap: 40px; padding: 40px 0; } }
+  @media (min-width: 768px) { .service-item { gap: 56px; padding: 48px 0; } }
+  .service-num { color: #0C0C0C; font-weight: 900; font-size: clamp(3rem, 10vw, 140px); line-height: 1; flex-shrink: 0; }
+  .service-body { display: flex; flex-direction: column; gap: 12px; }
+  @media (min-width: 640px) { .service-body { gap: 16px; } }
+  .service-body h3 { color: #0C0C0C; font-weight: 500; text-transform: uppercase; margin: 0;
+    font-size: clamp(1rem, 2.2vw, 2.1rem); }
+  .service-body p { color: #0C0C0C; font-weight: 300; line-height: 1.7; max-width: 42rem; opacity: 0.6;
+    font-size: clamp(0.85rem, 1.6vw, 1.25rem); margin: 0; }
+
+  /* ---------- PROJECTS ---------- */
+  .projects { position: relative; z-index: 10; background: #0C0C0C; border-radius: 40px 40px 0 0;
+    margin-top: -40px; padding: 80px 20px; }
+  @media (min-width: 640px) { .projects { border-radius: 50px 50px 0 0; margin-top: -48px; padding: 96px 32px; } }
+  @media (min-width: 768px) { .projects { border-radius: 60px 60px 0 0; margin-top: -56px; padding: 128px 40px; } }
+  .projects h2 { font-weight: 900; text-transform: uppercase; line-height: 0.9; letter-spacing: -0.02em;
+    text-align: center; font-size: clamp(3rem, 12vw, 160px); margin: 0 0 64px; }
+  @media (min-width: 640px) { .projects h2 { margin-bottom: 80px; } }
+  @media (min-width: 768px) { .projects h2 { margin-bottom: 112px; } }
+  .card-outer { height: 85vh; display: flex; align-items: flex-start; justify-content: center; position: sticky; }
+  .card { width: 100%; height: 100%; border-radius: 40px; border: 2px solid #D7E2EA; background: #0C0C0C;
+    padding: 16px; display: flex; flex-direction: column; gap: 24px; transform-origin: top center; will-change: transform; }
+  @media (min-width: 640px) { .card { border-radius: 50px; padding: 24px; } }
+  @media (min-width: 768px) { .card { border-radius: 60px; padding: 32px; } }
+  .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+  .card-top-left { display: flex; align-items: center; gap: 16px; }
+  @media (min-width: 640px) { .card-top-left { gap: 24px; } }
+  .card-num { color: #D7E2EA; font-weight: 900; font-size: clamp(2.5rem, 8vw, 100px); line-height: 1; }
+  .card-meta { display: flex; flex-direction: column; }
+  .card-meta .cat { color: rgba(215,226,234,0.6); text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.8rem; }
+  .card-meta .name { color: #D7E2EA; font-weight: 500; text-transform: uppercase; font-size: 1.3rem; }
+  @media (min-width: 640px) { .card-meta .name { font-size: 1.7rem; } }
+  @media (min-width: 768px) { .card-meta .name { font-size: 2rem; } }
+  .card-grid { display: flex; gap: 12px; flex: 1; min-height: 0; }
+  @media (min-width: 640px) { .card-grid { gap: 16px; } }
+  .card-col1 { width: 40%; display: flex; flex-direction: column; gap: 12px; }
+  @media (min-width: 640px) { .card-col1 { gap: 16px; } }
+  .card-col1 img:first-child { height: clamp(130px, 16vw, 230px); }
+  .card-col1 img:last-child { height: clamp(160px, 22vw, 340px); }
+  .card-col1 img { width: 100%; object-fit: cover; border-radius: 40px; }
+  .card-col2 { width: 60%; }
+  .card-col2 img { width: 100%; height: 100%; object-fit: cover; border-radius: 40px; }
+  @media (min-width: 640px) { .card-col1 img, .card-col2 img { border-radius: 50px; } }
+  @media (min-width: 768px) { .card-col1 img, .card-col2 img { border-radius: 60px; } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <nav class="navbar" data-fade data-delay="0" data-y="-20">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div class="hero-heading-wrap">
+    <div data-fade data-delay="0.15" data-y="40">
+      <h1 class="hero-heading">Hi, i&apos;m 서성준</h1>
+    </div>
+  </div>
+
+  <div class="hero-portrait" id="magnet">
+    <div data-fade data-delay="0.6" data-y="30">
+      <img src="https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png" alt="서성준 포트레이트" />
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div data-fade data-delay="0.35" data-y="20">
+      <p>an ai convergence student driven by turning data into meaningful insight</p>
+    </div>
+    <div data-fade data-delay="0.5" data-y="20">
+      <button class="btn-contact">Contact Me</button>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee-section" id="marquee">
+  <div class="marquee-row"><div class="marquee-track" id="row1"></div></div>
+  <div class="marquee-row"><div class="marquee-track" id="row2"></div></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-deco deco-tl" data-fade data-delay="0.1" data-x="-80" data-y="0" data-dur="0.9">
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png" alt="" />
+  </div>
+  <div class="about-deco deco-bl" data-fade data-delay="0.25" data-x="-80" data-y="0" data-dur="0.9">
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png" alt="" />
+  </div>
+  <div class="about-deco deco-tr" data-fade data-delay="0.15" data-x="80" data-y="0" data-dur="0.9">
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png" alt="" />
+  </div>
+  <div class="about-deco deco-br" data-fade data-delay="0.3" data-x="80" data-y="0" data-dur="0.9">
+    <img src="https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png" alt="" />
+  </div>
+
+  <div data-fade data-delay="0" data-y="40">
+    <h2 class="hero-heading">About me</h2>
+  </div>
+
+  <div class="about-text-wrap">
+    <p class="about-text" id="about-text"></p>
+    <div class="about-btn-wrap">
+      <button class="btn-contact">Contact Me</button>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="skills">
+  <div data-fade data-delay="0" data-y="40">
+    <h2>Skills</h2>
+  </div>
+  <div class="service-list" id="service-list"></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <div data-fade data-delay="0" data-y="40">
+    <h2 class="hero-heading">Project</h2>
+  </div>
+  <div id="project-list"></div>
+</section>
+
+<script>
+/* ===== fade-in reveal ===== */
+document.querySelectorAll('[data-fade]').forEach(el => {
+  const delay = el.dataset.delay || '0';
+  const dur = el.dataset.dur || '0.7';
+  const x = (el.dataset.x || '0') + 'px';
+  const y = (el.dataset.y || '30') + 'px';
+  el.style.setProperty('--delay', delay + 's');
+  el.style.setProperty('--dur', dur + 's');
+  el.style.setProperty('--x', x);
+  el.style.setProperty('--y', y);
+});
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('[data-fade]').forEach(el => fadeObserver.observe(el));
+
+/* ===== magnet portrait ===== */
+(function () {
+  const el = document.getElementById('magnet');
+  const padding = 150, strength = 3;
+  let active = false;
+  window.addEventListener('mousemove', (e) => {
+    const rect = el.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const withinX = e.clientX > rect.left - padding && e.clientX < rect.right + padding;
+    const withinY = e.clientY > rect.top - padding && e.clientY < rect.bottom + padding;
+    if (withinX && withinY) {
+      const dx = (e.clientX - cx) / strength;
+      const dy = (e.clientY - cy) / strength;
+      el.style.transition = 'transform 0.3s ease-out';
+      const base = window.innerWidth >= 640 ? 'translate(-50%, 0)' : 'translate(-50%, -50%)';
+      el.style.transform = base + ` translate3d(${dx}px, ${dy}px, 0)`;
+      active = true;
+    } else if (active) {
+      el.style.transition = 'transform 0.6s ease-in-out';
+      const base = window.innerWidth >= 640 ? 'translate(-50%, 0)' : 'translate(-50%, -50%)';
+      el.style.transform = base + ' translate3d(0,0,0)';
+      active = false;
+    }
+  });
+})();
+
+/* ===== marquee (21 gifs) ===== */
+const ALL_IMAGES = [
+  "https://motionsites.ai/assets/hero-space-voyage-preview-eECLH3Yc.gif",
+  "https://motionsites.ai/assets/hero-codenest-preview-Cgppc2qV.gif",
+  "https://motionsites.ai/assets/hero-vex-ventures-preview-BczMFIiw.gif",
+  "https://motionsites.ai/assets/hero-stellar-ai-v2-preview-DjvxjG3C.gif",
+  "https://motionsites.ai/assets/hero-asme-preview-B_nGDnTP.gif",
+  "https://motionsites.ai/assets/hero-transform-data-preview-Cx5OU29N.gif",
+  "https://motionsites.ai/assets/hero-vitara-preview-Cjz2QYyU.gif",
+  "https://motionsites.ai/assets/hero-terra-preview-BFjrCr7T.gif",
+  "https://motionsites.ai/assets/hero-skyelite-preview-DHaZIgUv.gif",
+  "https://motionsites.ai/assets/hero-aethera-preview-DknSlcTa.gif",
+  "https://motionsites.ai/assets/hero-designpro-preview-D8c5_een.gif",
+  "https://motionsites.ai/assets/hero-stellar-ai-preview-D3HL6bw1.gif",
+  "https://motionsites.ai/assets/hero-xportfolio-preview-D4A8maiC.gif",
+  "https://motionsites.ai/assets/hero-orbit-web3-preview-BXt4OttD.gif",
+  "https://motionsites.ai/assets/hero-nexora-preview-cx5HmUgo.gif",
+  "https://motionsites.ai/assets/hero-evr-ventures-preview-DZxeVFEX.gif",
+  "https://motionsites.ai/assets/hero-planet-orbit-preview-DWAP8Z1P.gif",
+  "https://motionsites.ai/assets/hero-new-era-preview-CocuDUm9.gif",
+  "https://motionsites.ai/assets/hero-wealth-preview-B70idl_u.gif",
+  "https://motionsites.ai/assets/hero-luminex-preview-CxOP7ce6.gif",
+  "https://motionsites.ai/assets/hero-celestia-preview-0yO3jXO8.gif"
+];
+const ROW1 = ALL_IMAGES.slice(0, 11);
+const ROW2 = ALL_IMAGES.slice(11);
+function fillRow(id, imgs) {
+  const track = document.getElementById(id);
+  const tripled = [...imgs, ...imgs, ...imgs];
+  tripled.forEach(src => {
+    const img = document.createElement('img');
+    img.src = src; img.loading = 'lazy'; img.alt = '';
+    track.appendChild(img);
+  });
+}
+fillRow('row1', ROW1);
+fillRow('row2', ROW2);
+
+const marqueeSection = document.getElementById('marquee');
+const row1 = document.getElementById('row1');
+const row2 = document.getElementById('row2');
+function updateMarquee() {
+  const rect = marqueeSection.getBoundingClientRect();
+  const sectionTop = rect.top + window.scrollY;
+  const offset = (window.scrollY - sectionTop + window.innerHeight) * 0.3;
+  row1.style.transform = `translateX(${offset - 200}px)`;
+  row2.style.transform = `translateX(${-(offset - 200)}px)`;
+}
+window.addEventListener('scroll', updateMarquee, { passive: true });
+
+/* ===== about animated text (char by char) ===== */
+const ABOUT_TEXT = "I'm a sophomore studying AI Convergence at Hannam University, exploring optimization, neural networks, and machine learning through hands-on coursework. i enjoy turning raw data and equations into models that explain real patterns, and i'm always looking for new problems to learn from. Let's build something incredible together!";
+const aboutTextEl = document.getElementById('about-text');
+const chars = Array.from(ABOUT_TEXT).map(c => {
+  const span = document.createElement('span');
+  span.textContent = c === ' ' ? '\u00A0' : c;
+  aboutTextEl.appendChild(span);
+  return span;
+});
+function updateAboutText() {
+  const rect = aboutTextEl.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const start = vh * 0.8;
+  const end = vh * 0.2;
+  const total = rect.height + (start - end);
+  const raw = (start - rect.top) / total;
+  const progress = Math.max(0, Math.min(1, raw));
+  chars.forEach((span, i) => {
+    const s = i / chars.length, e = s + 1 / chars.length;
+    let op = 0.2;
+    if (progress >= e) op = 1;
+    else if (progress <= s) op = 0.2;
+    else op = 0.2 + (progress - s) / (e - s) * 0.8;
+    span.style.opacity = op;
+  });
+}
+window.addEventListener('scroll', updateAboutText, { passive: true });
+
+/* ===== services list ===== */
+const SERVICES = [
+  { n: '01', name: 'Optimization', d: 'Formulating and solving linear programming problems for production planning, using Excel Solver and Lingo to find and verify optimal cost solutions.' },
+  { n: '02', name: 'Neural Networks', d: 'Experimenting with weight and bias initialization in multi-layer networks and comparing cost function values to evaluate how close each run gets to an optimum.' },
+  { n: '03', name: 'Machine Learning', d: 'Building regression models from scratch using the Normal Equation and Moore-Penrose inverse to predict outcomes from real-world data.' },
+  { n: '04', name: 'Data Analysis', d: 'Wrangling and structuring data with Python -- pandas for data handling and numpy for matrix and linear algebra computation.' },
+  { n: '05', name: 'Data Visualization', d: 'Turning model results into clear charts with matplotlib, from regression lines to cost comparisons across experiments.' }
+];
+const serviceList = document.getElementById('service-list');
+SERVICES.forEach((s, i) => {
+  const item = document.createElement('div');
+  item.className = 'service-item';
+  item.setAttribute('data-fade', '');
+  item.setAttribute('data-delay', (i * 0.1).toString());
+  item.setAttribute('data-y', '30');
+  item.innerHTML = `
+    <span class="service-num">${s.n}</span>
+    <div class="service-body">
+      <h3>${s.name}</h3>
+      <p>${s.d}</p>
+    </div>`;
+  serviceList.appendChild(item);
+  item.style.setProperty('--delay', (i * 0.1) + 's');
+  item.style.setProperty('--y', '30px');
+  fadeObserver.observe(item);
+});
+
+/* ===== abstract SVG graphics for project cards ===== */
+const ACCENT = 'url(#accentGrad)';
+const DEFS = `<defs><linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+  <stop offset="0%" stop-color="#B600A8"/><stop offset="55%" stop-color="#7621B0"/><stop offset="100%" stop-color="#BE4C00"/>
+</linearGradient></defs>`;
+
+function svgWrap(w, h, body) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">
+    ${DEFS}<rect width="${w}" height="${h}" fill="#141414"/>${body}</svg>`;
+}
+function toDataUri(svg) {
+  return 'data:image/svg+xml,' + encodeURIComponent(svg);
+}
+
+/* -- Optimization theory: production plan bars -- */
+function svgOptBars(w, h) {
+  const x = [1800, 2000, 2000, 2000, 2000, 2000];
+  const z = [0, 0, 100, 400, 0, 100];
+  const max = 2400;
+  const n = 6, gap = w * 0.04, bw = (w - gap * (n + 1)) / n;
+  let bars = '';
+  for (let i = 0; i < n; i++) {
+    const bx = gap + i * (bw + gap);
+    const bxH = (x[i] / max) * (h * 0.72);
+    const bzH = (z[i] / max) * (h * 0.72);
+    const baseY = h * 0.85;
+    bars += `<rect x="${bx}" y="${baseY - bxH}" width="${bw}" height="${bxH}" rx="4" fill="#D7E2EA" opacity="0.85"/>`;
+    if (z[i] > 0) {
+      bars += `<rect x="${bx}" y="${baseY - bxH - bzH}" width="${bw}" height="${bzH}" rx="4" fill="${ACCENT}"/>`;
+    }
+  }
+  bars += `<line x1="${gap*0.4}" y1="${h*0.85}" x2="${w-gap*0.4}" y2="${h*0.85}" stroke="#D7E2EA" stroke-opacity="0.3" stroke-width="2"/>`;
+  return svgWrap(w, h, bars);
+}
+
+/* -- Optimization theory: flow / chain diagram -- */
+function svgOptFlow(w, h) {
+  const n = 6;
+  const cx = w * 0.5;
+  const top = h * 0.08, bottom = h * 0.92;
+  const step = (bottom - top) / (n - 1);
+  let out = '';
+  for (let i = 0; i < n - 1; i++) {
+    const y1 = top + i * step, y2 = top + (i + 1) * step;
+    out += `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2}" stroke="#D7E2EA" stroke-opacity="0.35" stroke-width="2"/>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const y = top + i * step;
+    const side = i % 2 === 0 ? -1 : 1;
+    const sx = cx + side * w * 0.22;
+    out += `<line x1="${sx}" y1="${y}" x2="${cx}" y2="${y}" stroke="#D7E2EA" stroke-opacity="0.25" stroke-width="1.5"/>`;
+    out += `<circle cx="${sx}" cy="${y}" r="6" fill="#D7E2EA" opacity="0.5"/>`;
+    const highlighted = i === 3;
+    out += `<circle cx="${cx}" cy="${y}" r="${highlighted ? 12 : 8}" fill="${highlighted ? ACCENT : '#D7E2EA'}" opacity="${highlighted ? 1 : 0.85}"/>`;
+  }
+  return svgWrap(w, h, out);
+}
+
+/* -- Optimization theory: cost curve -- */
+function svgOptCurve(w, h) {
+  let grid = '';
+  for (let i = 1; i < 5; i++) {
+    const y = (h / 5) * i;
+    grid += `<line x1="0" y1="${y}" x2="${w}" y2="${y}" stroke="#D7E2EA" stroke-opacity="0.08" stroke-width="1"/>`;
+  }
+  const pts = [[0.05,0.15],[0.25,0.35],[0.45,0.55],[0.6,0.72],[0.75,0.8],[0.9,0.82]];
+  let path = 'M ' + pts.map(p => `${p[0]*w},${p[1]*h}`).join(' L ');
+  const min = pts[pts.length - 1];
+  return svgWrap(w, h, `${grid}
+    <path d="${path}" fill="none" stroke="#D7E2EA" stroke-width="3" opacity="0.85"/>
+    <circle cx="${min[0]*w}" cy="${min[1]*h}" r="9" fill="${ACCENT}"/>
+    <line x1="0" y1="${h*0.92}" x2="${w}" y2="${h*0.92}" stroke="#D7E2EA" stroke-opacity="0.3" stroke-width="2"/>
+    <line x1="${w*0.05}" y1="0" x2="${w*0.05}" y2="${h}" stroke="#D7E2EA" stroke-opacity="0.3" stroke-width="2"/>`);
+}
+
+/* -- Neural network: layered nodes -- */
+function svgNnLayers(w, h) {
+  const layers = [4, 4, 2];
+  const xs = [w * 0.18, w * 0.5, w * 0.82];
+  const coords = layers.map((count, li) => {
+    const arr = [];
+    for (let i = 0; i < count; i++) {
+      const y = h * (0.5 + (i - (count - 1) / 2) * 0.18);
+      arr.push([xs[li], y]);
+    }
+    return arr;
+  });
+  let lines = '';
+  for (let l = 0; l < coords.length - 1; l++) {
+    coords[l].forEach(([x1, y1]) => {
+      coords[l + 1].forEach(([x2, y2]) => {
+        lines += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D7E2EA" stroke-opacity="0.18" stroke-width="1.2"/>`;
+      });
+    });
+  }
+  let nodes = '';
+  coords.forEach((layer, li) => {
+    const isOutput = li === coords.length - 1;
+    layer.forEach(([x, y]) => {
+      nodes += `<circle cx="${x}" cy="${y}" r="9" fill="${isOutput ? ACCENT : '#D7E2EA'}" opacity="${isOutput ? 1 : 0.85}"/>`;
+    });
+  });
+  return svgWrap(w, h, lines + nodes);
+}
+
+/* -- Neural network: weight matrix heatmap -- */
+function svgNnMatrix(w, h) {
+  const rows = 6, cols = 4;
+  const weights = [
+    [0.9,0.2,0.4,0.7],[0.3,0.8,0.1,0.5],[0.6,0.4,0.9,0.2],
+    [0.2,0.6,0.3,0.8],[0.7,0.1,0.5,0.4],[0.4,0.9,0.2,0.6]
+  ];
+  const pad = w * 0.08;
+  const cw = (w - pad * 2) / cols, ch = (h - pad * 2) / rows;
+  let cells = '';
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const op = 0.15 + weights[r][c] * 0.7;
+      const isPeak = weights[r][c] > 0.85;
+      cells += `<rect x="${pad + c*cw + 3}" y="${pad + r*ch + 3}" width="${cw-6}" height="${ch-6}" rx="6" fill="${isPeak ? ACCENT : '#D7E2EA'}" opacity="${isPeak ? 1 : op}"/>`;
+    }
+  }
+  return svgWrap(w, h, cells);
+}
+
+/* -- Neural network: cost comparison across 10 cases -- */
+function svgNnCost(w, h) {
+  const costs = [1.985, 1.000, 0.000, 0.000, 0.000, 2.667, 0.001, 0.000, 0.983, 2.333];
+  const max = 2.667;
+  const n = costs.length, gap = w * 0.03, bw = (w - gap * (n + 1)) / n;
+  const baseY = h * 0.62;
+  let bars = '';
+  for (let i = 0; i < n; i++) {
+    const bx = gap + i * (bw + gap);
+    const bh = (costs[i] / max) * (h * 0.42);
+    const isBest = costs[i] === 0;
+    bars += `<rect x="${bx}" y="${baseY - bh}" width="${bw}" height="${Math.max(bh,4)}" rx="4" fill="${isBest ? ACCENT : '#D7E2EA'}" opacity="${isBest ? 1 : 0.7}"/>`;
+  }
+  bars += `<line x1="0" y1="${baseY}" x2="${w}" y2="${baseY}" stroke="#D7E2EA" stroke-opacity="0.3" stroke-width="2"/>`;
+  const curvePts = [[0.05,0.18],[0.3,0.13],[0.55,0.09],[0.8,0.07],[0.95,0.06]];
+  const path = 'M ' + curvePts.map(p => `${p[0]*w},${p[1]*h}`).join(' L ');
+  bars += `<path d="${path}" fill="none" stroke="#D7E2EA" stroke-width="2.5" opacity="0.6"/>`;
+  return svgWrap(w, h, bars);
+}
+
+/* -- Machine learning: scatter + regression -- */
+function svgMlScatter(w, h, dense) {
+  const n = dense ? 46 : 22;
+  let pts = '';
+  let seed = 7;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  for (let i = 0; i < n; i++) {
+    const x = w * (0.08 + rnd() * 0.84);
+    const trendY = h * 0.85 - (x / w) * h * 0.6;
+    const y = trendY + (rnd() - 0.5) * h * 0.28;
+    pts += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${dense ? 3.5 : 4.5}" fill="#D7E2EA" opacity="0.55"/>`;
+  }
+  const line = `<line x1="${w*0.06}" y1="${h*0.83}" x2="${w*0.94}" y2="${h*0.22}" stroke="${ACCENT}" stroke-width="4"/>`;
+  const axes = `<line x1="${w*0.06}" y1="${h*0.9}" x2="${w*0.94}" y2="${h*0.9}" stroke="#D7E2EA" stroke-opacity="0.3" stroke-width="2"/>
+    <line x1="${w*0.06}" y1="${h*0.1}" x2="${w*0.06}" y2="${h*0.9}" stroke="#D7E2EA" stroke-opacity="0.3" stroke-width="2"/>`;
+  return svgWrap(w, h, axes + pts + line);
+}
+
+/* -- Machine learning: matrix / equation abstraction -- */
+function svgMlMatrix(w, h) {
+  function matrixBlock(x, y, bw, bh, rows, cols) {
+    let out = `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="10" fill="none" stroke="#D7E2EA" stroke-opacity="0.4" stroke-width="2"/>`;
+    const cw = bw / cols, ch = bh / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        out += `<rect x="${x + c*cw + cw*0.15}" y="${y + r*ch + ch*0.15}" width="${cw*0.7}" height="${ch*0.7}" rx="3" fill="#D7E2EA" opacity="0.25"/>`;
+      }
+    }
+    return out;
+  }
+  const a = matrixBlock(w*0.06, h*0.15, w*0.42, h*0.7, 5, 3);
+  const b = matrixBlock(w*0.62, h*0.3, w*0.14, h*0.4, 3, 1);
+  const arrow = `<line x1="${w*0.5}" y1="${h*0.5}" x2="${w*0.6}" y2="${h*0.5}" stroke="${ACCENT}" stroke-width="3"/>
+    <polygon points="${w*0.6},${h*0.46} ${w*0.6},${h*0.54} ${w*0.65},${h*0.5}" fill="${ACCENT}"/>`;
+  const result = matrixBlock(w*0.82, h*0.3, w*0.12, h*0.4, 3, 1);
+  return svgWrap(w, h, a + b + arrow + result);
+}
+
+/* ===== project data ===== */
+const PROJECTS = [
+  { n: '01', cat: 'Optimization Theory', name: 'Production Planning LP',
+    c1a: toDataUri(svgOptBars(600, 340)),
+    c1b: toDataUri(svgOptFlow(600, 480)),
+    c2: toDataUri(svgOptCurve(800, 900)) },
+  { n: '02', cat: 'Neural Networks', name: 'Weight & Cost Analysis',
+    c1a: toDataUri(svgNnLayers(600, 340)),
+    c1b: toDataUri(svgNnMatrix(600, 480)),
+    c2: toDataUri(svgNnCost(800, 900)) },
+  { n: '03', cat: 'Machine Learning', name: 'Ad Sales Regression',
+    c1a: toDataUri(svgMlScatter(600, 340, false)),
+    c1b: toDataUri(svgMlMatrix(600, 480)),
+    c2: toDataUri(svgMlScatter(800, 900, true)) }
+];
+const projectList = document.getElementById('project-list');
+const cardEls = [];
+PROJECTS.forEach((p, i) => {
+  const outer = document.createElement('div');
+  outer.className = 'card-outer';
+  outer.style.top = `calc(6rem + ${i * 28}px)`;
+  outer.innerHTML = `
+    <div class="card" data-index="${i}">
+      <div class="card-top">
+        <div class="card-top-left">
+          <span class="card-num">${p.n}</span>
+          <div class="card-meta">
+            <span class="cat">${p.cat}</span>
+            <span class="name">${p.name}</span>
+          </div>
+        </div>
+        <button class="btn-live">View Report</button>
+      </div>
+      <div class="card-grid">
+        <div class="card-col1">
+          <img src="${p.c1a}" alt="${p.name} detail 1" loading="lazy" />
+          <img src="${p.c1b}" alt="${p.name} detail 2" loading="lazy" />
+        </div>
+        <div class="card-col2">
+          <img src="${p.c2}" alt="${p.name} showcase" loading="lazy" />
+        </div>
+      </div>
+    </div>`;
+  projectList.appendChild(outer);
+  cardEls.push({ outer, card: outer.querySelector('.card'), index: i });
+});
+const TOTAL = PROJECTS.length;
+function updateCards() {
+  cardEls.forEach(({ outer, index }) => {
+    const rect = outer.getBoundingClientRect();
+    const vh = window.innerHeight;
+    const total = rect.height + vh;
+    const raw = (vh - rect.top) / total;
+    const progress = Math.max(0, Math.min(1, raw));
+    const targetScale = 1 - (TOTAL - 1 - index) * 0.03;
+    const scale = 1 + (targetScale - 1) * progress;
+    outer.querySelector('.card').style.transform = `scale(${scale})`;
+  });
+}
+window.addEventListener('scroll', updateCards, { passive: true });
+
+/* initial paint */
+updateMarquee();
+updateAboutText();
+updateCards();
+</script>
+</body>
+</html>
